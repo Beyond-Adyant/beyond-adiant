@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEYOND ADIANT — Software &amp; Security Studio by Adyant Deep</title>
+  <meta name="description" content="BEYOND ADIANT is an independent software, cybersecurity, and AI engineering practice founded by Adyant Deep (@ADYANTBhaU) in Lucknow, India." />
+  <meta name="author" content="Adyant Deep" />
+  <meta name="theme-color" content="#F7F5F0" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BEYOND ADIANT — Software & Security Studio" />
+  <meta property="og:description" content="Resilient Python systems, computer vision tools, biometric security engines, and direct hardware interfaces by Adyant Deep." />
+  <meta property="og:site_name" content="BEYOND ADIANT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BEYOND ADIANT — Software & Security Studio" />
+  <meta name="twitter:description" content="Independent engineering practice founded by Adyant Deep (@ADYANTBhaU)." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E04F16'/%3E%3Cpath d='M32 16L45 48H38.5L35.7 41H28.3L25.5 48H19L32 16ZM32 25.5L29.8 35.5H34.2L32 25.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Outfit, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F5F0',
+            ivory: '#FFFFFF',
+            stone: '#EFECE6',
+            ink: '#141413',
+            muted: '#5C5B57',
+            hairline: '#E4E0D8',
+            vermilion: {
+              DEFAULT: '#E04F16',
+              dark: '#C23F0C',
+              soft: '#FDECE5',
+            },
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            editorial: '0 24px 60px -15px rgba(20, 20, 19, 0.08)',
+            card: '0 4px 20px -2px rgba(20, 20, 19, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::selection {
+      background: #E04F16;
+      color: #FFFFFF;
+    }
+
+    /* Masked line reveal for hero headline */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.12em;
+    }
+
+    /* Subtle hover underline */
+    .editorial-link {
+      position: relative;
+    }
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Interactive Figure GPU Acceleration */
+    #human-figure-stage {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #figure-head-group,
+    #figure-face,
+    #figure-shoulders,
+    #pupil-left,
+    #pupil-right {
+      will-change: transform;
+      transform-box: fill-box;
+    }
+    #figure-head-group {
+      transform-origin: center;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFCBC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #141413;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
+
+  <!-- Top Reading Progress Line -->
+  <div id="reading-bar" class="fixed top-0 left-0 h-[2.5px] bg-vermilion z-50 w-0"></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ==================== STICKY STUDIO HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <span class="w-10 h-10 rounded-xl bg-vermilion text-ivory flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L20 20H4L12 3Z"/>
+            <path d="M8.5 14H15.5"/>
+          </svg>
+        </span>
+        <div class="flex flex-col justify-center">
+          <span id="nav-brand-name" class="font-display font-bold text-base sm:text-lg tracking-[0.14em] uppercase text-ink leading-none">
+            BEYOND ADIANT
+          </span>
+          <span id="nav-brand-sub" class="font-sans text-xs text-muted mt-1.5 leading-none">
+            by Adyant Deep
+          </span>
+        </div>
+      </a>
+
+      <!-- Live IST Studio Clock & Availability (Desktop) -->
+      <div class="hidden xl:flex items-center gap-6 font-mono text-xs text-muted border-x border-hairline px-7 h-10">
+        <span>LKO, IN &bull; <strong id="ist-clock" class="text-ink font-medium">--:--:-- IST</strong></span>
+        <span class="h-4 w-px bg-hairline"></span>
+        <span id="nav-status-pill" class="text-ink">
+          Available for Select Builds
+        </span>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium">
+        <a href="#work" class="editorial-link text-muted hover:text-ink transition-colors">Selected Work</a>
+        <a href="#practice" class="editorial-link hidden sm:inline text-muted hover:text-ink transition-colors">Disciplines</a>
+        <a href="#about" class="editorial-link hidden md:inline text-muted hover:text-ink transition-colors">About</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full border border-ink text-ink font-mono text-xs tracking-wide hover:bg-ink hover:text-paper transition-colors">
+          INDEX &amp; CONTACT
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-20 pb-20 sm:pb-28 border-b border-hairline">
+      <!-- Top Metadata Strip -->
+      <div class="hero-meta flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12 border-b border-hairline font-mono text-xs text-muted">
+        <span id="hero-availability">
+          Independent Studio &mdash; Open for Software, Security &amp; AI Builds
+        </span>
+      </div>
+
+      <!-- Main Editorial Grid -->
+      <div class="pt-12 sm:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        <!-- Left: Brand Title + Architectural Headline -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-stone border border-hairline">
+            <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+            <span id="hero-brand-display" class="font-display font-bold text-xs sm:text-sm tracking-[0.18em] uppercase text-ink">
+              BEYOND ADIANT
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.16] tracking-[-0.02em] text-ink">
+            <span class="line-mask">
+              <span class="hero-line block">Software built with</span>
+            </span>
+            <span class="line-mask">
+              <span class="hero-line block">
+                clarity, <span class="text-vermilion">rigor</span>, and craft.
+              </span>
+            </span>
+          </h1>
+
+          <p id="hero-thesis" class="hero-sub text-base sm:text-lg text-muted max-w-2xl leading-[1.8]">
+            An independent engineering practice founded by <strong class="text-ink font-semibold">Adyant Deep</strong> (<span class="font-mono text-sm">@ADYANTBhaU</span>). Designing resilient Python systems, applied computer vision tools, biometric security engines, and direct hardware interfaces.
+          </p>
+
+          <!-- Action Controls -->
+          <div class="hero-sub pt-2 flex flex-wrap items-center gap-4">
+            <a href="#work" class="px-7 py-4 rounded-full bg-ink text-paper font-medium text-sm hover:bg-vermilion transition-colors inline-flex items-center gap-3 shadow-sm">
+              <span>Explore Case Studies</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="px-7 py-4 rounded-full border border-hairline bg-ivory text-ink font-medium text-sm hover:border-ink transition-colors inline-flex items-center gap-3">
+              <span>All Links &amp; Contact</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Cursor-Tracking Human Figure -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative py-4">
+          <div id="human-figure-stage" title="Move cursor around • Click to say hi" class="hero-figure relative w-full max-w-[340px] sm:max-w-[370px] aspect-[4/4.2] flex items-end justify-center overflow-hidden">
+            <!-- Minimalist Architectural Silhouette SVG matching sketch -->
+            <svg id="human-svg" viewBox="0 0 360 380" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle Ambient Floor Baseline -->
+              <line x1="28" y1="364" x2="332" y2="364" stroke="#E4E0D8" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Torso / Shoulders Arch (Subtle counter-parallax) -->
+              <g id="figure-shoulders">
+                <path
+                  d="M 66 364 C 66 232, 112 174, 180 174 C 248 174, 294 232, 294 364"
+                  fill="#FFFFFF"
+                  stroke="#141413"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <!-- Subtle Collar / Lapel Detail -->
+                <path
+                  d="M 156 177 L 180 206 L 204 177"
+                  stroke="#E4E0D8"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Floating Head Group (Follows cursor smoothly) -->
+              <g id="figure-head-group">
+                <!-- Head Circle -->
+                <circle
+                  cx="180"
+                  cy="102"
+                  r="48"
+                  fill="#FFFFFF"
+                  stroke="#141413"
+                  stroke-width="6"
+                />
+
+                <!-- Face Features Group (2.5D depth shift toward cursor) -->
+                <g id="figure-face">
+                  <!-- Left Eyebrow -->
+                  <path
+                    id="brow-left"
+                    d="M 156 85 Q 163 81 170 85"
+                    stroke="#141413"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                  <!-- Right Eyebrow -->
+                  <path
+                    id="brow-right"
+                    d="M 190 85 Q 197 81 204 85"
+                    stroke="#141413"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Left Eye Socket -->
+                  <g id="eye-left-wrap" transform="translate(163, 99)">
+                    <ellipse cx="0" cy="0" rx="7.5" ry="8.5" fill="#F7F5F0" stroke="#141413" stroke-width="2.2" />
+                    <g id="pupil-left">
+                      <circle cx="0" cy="0" r="3.8" fill="#141413" />
+                      <circle cx="-1.3" cy="-1.3" r="1.2" fill="#E04F16" />
+                    </g>
+                  </g>
+
+                  <!-- Right Eye Socket -->
+                  <g id="eye-right-wrap" transform="translate(197, 99)">
+                    <ellipse cx="0" cy="0" rx="7.5" ry="8.5" fill="#F7F5F0" stroke="#141413" stroke-width="2.2" />
+                    <g id="pupil-right">
+                      <circle cx="0" cy="0" r="3.8" fill="#141413" />
+                      <circle cx="-1.3" cy="-1.3" r="1.2" fill="#E04F16" />
+                    </g>
+                  </g>
+
+                  <!-- Subtle Nose Bridge -->
+                  <path
+                    d="M 180 99 L 178.5 109 L 182 110"
+                    stroke="#5C5B57"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Expressive Minimal Mouth -->
+                  <path
+                    id="figure-mouth"
+                    d="M 171 122 Q 180 127 189 122"
+                    stroke="#141413"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCROLL-SCRUBBED STUDIO RIBBON ==================== -->
+    <section aria-hidden="true" class="border-b border-hairline bg-stone/60 py-6 overflow-hidden select-none">
+      <div id="scrub-marquee" class="flex whitespace-nowrap gap-10 font-mono text-xs tracking-[0.22em] uppercase text-muted">
+        <span>BEYOND ADIANT STUDIO</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>CYBERSECURITY &amp; FORENSICS</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>APPLIED COMPUTER VISION</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>BIOMETRIC AUTHENTICATION</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>USB HID HARDWARE PROTOCOLS</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>FULL-STACK PYTHON ARCHITECTURE</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>BEYOND ADIANT STUDIO</span>
+        <span class="text-vermilion">&bull;</span>
+        <span>CYBERSECURITY &amp; FORENSICS</span>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED WORK (CASE STUDIES) ==================== -->
+    <section id="work" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32 border-b border-hairline">
+      <!-- Section Header + Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-hairline">
+        <div class="space-y-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-vermilion block">01 / Selected Index</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-[-0.02em]">Shipped Systems &amp; Research</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="category-filters" class="flex flex-wrap gap-2.5">
+          <button data-cat="All" class="cat-btn px-4 py-2 rounded-full bg-ink text-paper font-mono text-xs transition-colors cursor-pointer">All Builds</button>
+          <button data-cat="Civic & Web" class="cat-btn px-4 py-2 rounded-full bg-ivory border border-hairline text-muted hover:text-ink font-mono text-xs transition-colors cursor-pointer">Civic &amp; Web</button>
+          <button data-cat="AI & Vision" class="cat-btn px-4 py-2 rounded-full bg-ivory border border-hairline text-muted hover:text-ink font-mono text-xs transition-colors cursor-pointer">AI &amp; Vision</button>
+          <button data-cat="Systems & Hardware" class="cat-btn px-4 py-2 rounded-full bg-ivory border border-hairline text-muted hover:text-ink font-mono text-xs transition-colors cursor-pointer">Systems &amp; Hardware</button>
+        </div>
+      </div>
+
+      <!-- Case Study Rows Container -->
+      <div id="case-studies-list" class="divide-y divide-hairline"></div>
+    </section>
+
+    <!-- ==================== TECHNICAL PRACTICE (PINNED SPLIT) ==================== -->
+    <section id="practice" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Sticky Column -->
+        <div id="practice-pin" class="lg:col-span-5 space-y-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-vermilion block">02 / Technical Practice</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-[-0.02em] leading-[1.15]">
+            Core disciplines &amp; tools
+          </h2>
+          <p class="text-muted text-sm sm:text-base leading-[1.8]">
+            Every system at BEYOND ADIANT is built from first principles—combining low-level protocol control, deterministic security checks, and clean user interfaces.
+          </p>
+
+          <!-- Dynamic Skills Matrix -->
+          <div class="pt-4">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-3.5">Primary Stack</span>
+            <div id="skills-cloud" class="flex flex-wrap gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Right Capability Cards -->
+        <div class="lg:col-span-7 space-y-7">
+          <article class="practice-card bg-ivory border border-hairline rounded-3xl p-8 sm:p-10 shadow-card space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs text-muted">
+              <span>DISCIPLINE 01</span>
+              <span class="text-vermilion">SECURITY &amp; BIOMETRICS</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-ink">Identity Verification &amp; Forensic Engineering</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.8]">
+              Designing multi-modal authentication architectures that pair facial landmark geometry with real-time voice analysis and anti-spoof liveness heuristics.
+            </p>
+          </article>
+
+          <article class="practice-card bg-ivory border border-hairline rounded-3xl p-8 sm:p-10 shadow-card space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs text-muted">
+              <span>DISCIPLINE 02</span>
+              <span class="text-vermilion">COMPUTER VISION</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-ink">Real-Time Pose &amp; Spatial Inference</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.8]">
+              Building low-latency MediaPipe, OpenCV, and PyTorch pipelines that translate webcam skeletal tracking into responsive interactive software and 3D environments.
+            </p>
+          </article>
+
+          <article class="practice-card bg-ivory border border-hairline rounded-3xl p-8 sm:p-10 shadow-card space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs text-muted">
+              <span>DISCIPLINE 03</span>
+              <span class="text-vermilion">SYSTEMS &amp; HARDWARE</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-ink">Direct Device Control &amp; Civic Platforms</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.8]">
+              From reverse-engineering USB HID packets for RGB peripherals to deploying civic geolocation reporting platforms for municipal transparency.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT THE STUDIO ==================== -->
+    <section id="about" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-4 space-y-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-vermilion block">03 / Studio Note</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-[-0.02em] leading-[1.15]">About the founder</h2>
+        </div>
+
+        <div class="lg:col-span-8 space-y-8">
+          <p id="about-manifesto" class="reveal-block font-sans font-medium text-xl sm:text-2xl lg:text-[26px] leading-[1.6] text-ink">
+            I&rsquo;m Adyant Deep (known online as ADYANTBhaU), a BCA Cybersecurity &amp; Forensics undergraduate at Babu Banarasi Das University in Lucknow. I started BEYOND ADIANT as a home for the systems I build—where research-grade algorithms meet dependable software engineering.
+          </p>
+
+          <div class="reveal-block grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-hairline">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1.5">Academic Track</span>
+              <p class="font-semibold text-sm text-ink leading-relaxed">BCA &mdash; Cybersecurity &amp; Forensics (BBDU)</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1.5">Primary Base</span>
+              <p id="about-location" class="font-semibold text-sm text-ink leading-relaxed">Lucknow, Uttar Pradesh, India</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1.5">Operating Ethos</span>
+              <p class="font-semibold text-sm text-ink leading-relaxed">Ship working code, verify every assumption.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALL LINKS & CONTACT HUB ==================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+      <div class="space-y-4 pb-14 border-b border-hairline">
+        <span class="font-mono text-xs uppercase tracking-widest text-vermilion block">04 / Directory &amp; Correspondence</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-[-0.02em]">All Links &amp; Direct Contact</h2>
+        <p class="text-muted text-sm sm:text-base max-w-2xl leading-[1.8]">
+          Reach out directly via electronic mail, copy contact credentials in one click, or connect across verified code and social channels.
+        </p>
+      </div>
+
+      <div class="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left: Direct Contact & Verified Links Directory -->
+        <div class="lg:col-span-6 space-y-8">
+          <!-- Direct Email Card -->
+          <div class="bg-ivory border border-hairline rounded-3xl p-7 sm:p-8 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted block">Primary Electronic Mail</span>
+                <a id="contact-email-link" href="mailto:deepadyant@gmail.com" class="font-mono text-base sm:text-lg font-medium text-ink hover:text-vermilion transition-colors mt-1.5 inline-block break-all">
+                  deepadyant@gmail.com
+                </a>
+              </div>
+              <button onclick="copyField('email')" class="px-5 py-2.5 rounded-full bg-stone hover:bg-ink hover:text-paper text-ink font-mono text-xs transition-colors inline-flex items-center gap-2 cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- All Social & External Links Index -->
+          <div class="bg-ivory border border-hairline rounded-3xl p-7 sm:p-8 shadow-card space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">Verified Channels &amp; Profiles</span>
+              <span id="links-count-label" class="font-mono text-xs text-vermilion">05 Active</span>
+            </div>
+            <div id="social-links-directory" class="divide-y divide-hairline"></div>
+          </div>
+        </div>
+
+        <!-- Right: Studio Inquiry Form -->
+        <div class="lg:col-span-6 bg-ivory border border-hairline rounded-3xl p-8 sm:p-10 shadow-editorial">
+          <div class="space-y-2 pb-7 border-b border-hairline">
+            <span class="font-mono text-xs text-vermilion uppercase tracking-wider">Direct Dispatch</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">Start a conversation</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Select an inquiry topic and send a direct note to Adyant.</p>
+          </div>
+
+          <form id="contact-form" class="pt-7 space-y-5">
+            <!-- Topic Selector Pills -->
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5">Topic</label>
+              <div id="topic-pills" class="flex flex-wrap gap-2">
+                <button type="button" data-topic="Project Build" class="topic-pill px-4 py-2 rounded-full bg-ink text-paper font-mono text-xs cursor-pointer">Project Build</button>
+                <button type="button" data-topic="Security Audit" class="topic-pill px-4 py-2 rounded-full bg-paper border border-hairline text-muted hover:text-ink font-mono text-xs cursor-pointer">Security Audit</button>
+                <button type="button" data-topic="Collaboration" class="topic-pill px-4 py-2 rounded-full bg-paper border border-hairline text-muted hover:text-ink font-mono text-xs cursor-pointer">Collaboration</button>
+                <button type="button" data-topic="General Note" class="topic-pill px-4 py-2 rounded-full bg-paper border border-hairline text-muted hover:text-ink font-mono text-xs cursor-pointer">General Note</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inquiry-name" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Your Name</label>
+                <input type="text" id="inquiry-name" required placeholder="e.g., Rohan Verma" class="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors" />
+              </div>
+              <div>
+                <label for="inquiry-email" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Return Email</label>
+                <input type="email" id="inquiry-email" required placeholder="rohan@company.com" class="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="inquiry-message" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Project Brief or Message</label>
+              <textarea id="inquiry-message" rows="4" required placeholder="Tell me about what you are building, timeline, or technical goals..." class="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors"></textarea>
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="w-full py-4 rounded-full bg-ink text-paper font-medium text-sm hover:bg-vermilion transition-colors flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== EDITORIAL FOOTER & LICENSE ==================== -->
+  <footer class="border-t border-hairline bg-stone/40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-muted">
+        <div>
+          &copy; <span id="footer-year">2026</span> <strong class="text-ink">BEYOND ADIANT</strong> &mdash; All Rights Reserved. Founded by Adyant Deep.
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="openLicenseModal()" class="hover:text-ink transition-colors cursor-pointer underline underline-offset-4">
+            License &amp; Legal
+          </button>
+          <a href="#top" class="hover:text-ink transition-colors inline-flex items-center gap-1.5">
+            <span>Back to Top</span>
+            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-hairline/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-muted">
+        <span>Code &amp; Interface licensed under <strong class="text-ink font-medium">MIT License</strong>. Brand identity &ldquo;BEYOND ADIANT&rdquo; and case study architectures &copy; Adyant Deep.</span>
+        <span>Lucknow, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LICENSE & LEGAL NOTICE MODAL ==================== -->
+  <div id="license-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeLicenseModal()" class="absolute inset-0 bg-ink/40 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-2xl mx-auto mt-14 sm:mt-24 px-4">
+      <div class="bg-ivory border border-hairline rounded-3xl p-7 sm:p-9 shadow-2xl space-y-5">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-vermilion block">Legal &amp; Open-Source Notice</span>
+            <h3 class="font-display font-bold text-2xl text-ink mt-1">MIT License &amp; Studio Rights</h3>
+          </div>
+          <button onclick="closeLicenseModal()" class="p-2 rounded-full border border-hairline hover:bg-stone text-ink cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="space-y-4 text-xs sm:text-sm text-muted leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+          <p class="font-mono text-xs text-ink">
+            Copyright (c) 2026 Adyant Deep &mdash; BEYOND ADIANT
+          </p>
+          <p>
+            Permission is hereby granted, free of charge, to any person obtaining a copy of this portfolio web application source code and associated documentation files (the &ldquo;Software&rdquo;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions:
+          </p>
+          <p>
+            The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+          </p>
+          <p class="p-3.5 rounded-2xl bg-paper border border-hairline font-mono text-[11px] text-ink">
+            TRADEMARK &amp; CONTENT NOTICE: The studio name &ldquo;BEYOND ADIANT&rdquo;, personal biographical details, and proprietary project architectures remain the intellectual property of Adyant Deep.
+          </p>
+          <p class="text-[11px] text-muted">
+            THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-hairline flex justify-end">
+          <button onclick="closeLicenseModal()" class="px-6 py-2.5 rounded-full bg-ink text-paper font-mono text-xs hover:bg-vermilion transition-colors cursor-pointer">
+            Close Notice
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDIO ENGINE & GSAP CHOREOGRAPHY ==================== -->
+  <script>
+    // Paste your free Web3Forms Access Key from https://web3forms.com here to enable live email delivery
+    const WEB3FORMS_ACCESS_KEY = "a4e2eb07-c53e-4100-9ce7-3bdee0dd29c9";
+
+    const STORAGE_KEY = "beyond_adiant_portfolio_v2";
+
+    const DEFAULT_STUDIO_DATA = {
+      brand: {
+        name: "BEYOND ADIANT",
+        founder: "Adyant Deep",
+        handle: "ADYANTBhaU",
+        discipline: "Cybersecurity & Full-Stack",
+        availability: "Independent Studio — Open for Software, Security & AI Builds",
+        thesis: "An independent engineering practice founded by Adyant Deep (@ADYANTBhaU). Designing resilient Python systems, applied computer vision tools, biometric security engines, and direct hardware interfaces.",
+        manifesto: "I'm Adyant Deep (known online as ADYANTBhaU), a BCA Cybersecurity & Forensics undergraduate at Babu Banarasi Das University in Lucknow. I started BEYOND ADIANT as a home for the systems I build—where research-grade algorithms meet dependable software engineering.",
+        location: "Lucknow, Uttar Pradesh, India",
+        email: "deepadyant@gmail.com",
+        skills: [
+          "Python",
+          "Cybersecurity & Forensics",
+          "OpenCV & MediaPipe",
+          "PyTorch",
+          "Flask",
+          "USB HID / hidapi",
+          "Computer Vision",
+          "Biometric Security",
+          "HTML5 / Tailwind / JS",
+          "Linux & Git"
+        ]
+      },
+      projects: [
+        {
+          id: "cs-civicspot",
+          title: "CivicSpot",
+          year: "2026",
+          category: "Civic & Web",
+          diagram: "civic",
+          description: "A geolocation-enabled civic issue reporting and municipal monitoring platform. Citizens pin infrastructure faults with live map telemetry, photographic evidence, and public resolution tracking.",
+          tags: ["Python", "Flask", "Geolocation API", "REST Architecture"],
+          githubUrl: "https://github.com/ADYANTBhaU",
+          liveUrl: "https://github.com/ADYANTBhaU"
+        },
+        {
+          id: "cs-biometric",
+          title: "Multi-Modal Biometric Auth",
+          year: "2026",
+          category: "AI & Vision",
+          diagram: "biometric",
+          description: "A dual-factor biometric identity verification pipeline fusing facial landmark geometry with real-time voice spectral signatures and anti-spoofing liveness verification.",
+          tags: ["PyTorch", "OpenCV", "Audio DSP", "Security"],
+          githubUrl: "https://github.com/ADYANTBhaU",
+          liveUrl: ""
+        },
+        {
+          id: "cs-varthrgb",
+          title: "varthrgb",
+          year: "2025",
+          category: "Systems & Hardware",
+          diagram: "hardware",
+          description: "A reverse-engineered USB HID controller for Redragon gaming peripherals, enabling deterministic per-key RGB lighting control and custom hardware macros from Python.",
+          tags: ["Python", "hidapi", "USB HID Packets", "Reverse Engineering"],
+          githubUrl: "https://github.com/ADYANTBhaU",
+          liveUrl: ""
+        },
+        {
+          id: "cs-exergame",
+          title: "Kinetic Run 3D",
+          year: "2025",
+          category: "AI & Vision",
+          diagram: "vision",
+          description: "An interactive camera-driven fitness runner that maps full-body webcam pose estimation into real-time obstacle dodging, jumping, and sprint velocity.",
+          tags: ["MediaPipe", "OpenCV", "Pose Estimation", "3D Graphics"],
+          githubUrl: "https://github.com/ADYANTBhaU",
+          liveUrl: ""
+        }
+      ],
+      links: [
+        { id: "lnk-gh", label: "GitHub", handle: "github.com/ADYANTBhaU", url: "https://github.com/ADYANTBhaU" },
+        { id: "lnk-li", label: "LinkedIn", handle: "Adyant Deep", url: "https://www.linkedin.com" },
+        { id: "lnk-ig", label: "Instagram", handle: "@adyantbhau", url: "https://www.instagram.com" },
+        { id: "lnk-x", label: "X (Twitter)", handle: "@ADYANTBhaU", url: "https://x.com" },
+        { id: "lnk-yt", label: "YouTube", handle: "BEYOND ADIANT Lab", url: "https://www.youtube.com" }
+      ]
+    };
+
+    let studioState = loadStudioState();
+    let activeCategory = "All";
+    let selectedTopic = "Project Build";
+
+    function loadStudioState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.brand && Array.isArray(parsed.projects)) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Falling back to default studio configuration.");
+      }
+      const initial = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    // Optional external portfolio-data.json sync when deployed alongside admin exports
+    async function syncExternalJSONIfPresent() {
+      try {
+        const res = await fetch("./portfolio-data.json", { cache: "no-store" });
+        if (res.ok) {
+          const externalData = await res.json();
+          if (externalData && externalData.brand && Array.isArray(externalData.projects)) {
+            studioState = externalData;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(studioState));
+            renderPortfolio();
+          }
+        }
+      } catch (_) {
+        // Silent fallback to localStorage / default data
+      }
+    }
+
+    // Toast Helper
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "px-4 py-3 rounded-full bg-ink text-paper font-mono text-xs shadow-lg flex items-center gap-2.5";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-vermilion"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      gsap.fromTo(toast, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power2.out" });
+      setTimeout(() => {
+        gsap.to(toast, { opacity: 0, y: 8, duration: 0.2, onComplete: () => toast.remove() });
+      }, 3200);
+    }
+
+    // Clipboard Copy Helper
+    function copyTextSafe(text, label) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} copied to clipboard`);
+      } catch (e) {
+        showToast(`Could not copy ${label}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyField(type) {
+      if (type === "email") copyTextSafe(studioState.brand.email, "Email");
+    }
+
+    // License Modal Controls
+    function openLicenseModal() {
+      const modal = document.getElementById("license-modal");
+      modal.classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeLicenseModal() {
+      document.getElementById("license-modal").classList.add("hidden");
+    }
+
+    // Bespoke Architectural SVG Schematics per Case Study
+    function getArchitecturalDiagram(type, index) {
+      const figNum = String(index + 1).padStart(2, "0");
+      if (type === "civic") {
+        return `
+          <svg viewBox="0 0 420 260" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="260" fill="#FBF9F5"/>
+            <g stroke="#E4E0D8" stroke-width="1">
+              <line x1="0" y1="52" x2="420" y2="52"/><line x1="0" y1="104" x2="420" y2="104"/>
+              <line x1="0" y1="156" x2="420" y2="156"/><line x1="0" y1="208" x2="420" y2="208"/>
+              <line x1="84" y1="0" x2="84" y2="260"/><line x1="168" y1="0" x2="168" y2="260"/>
+              <line x1="252" y1="0" x2="252" y2="260"/><line x1="336" y1="0" x2="336" y2="260"/>
+            </g>
+            <path d="M55 190 Q150 90 230 135 T365 75" stroke="#141413" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="168" cy="126" r="28" stroke="#E04F16" stroke-width="1.2" fill="#E04F16" fill-opacity="0.06"/>
+            <circle cx="168" cy="126" r="6" fill="#E04F16"/>
+            <circle cx="290" cy="96" r="5" fill="#141413"/>
+            <rect x="24" y="20" width="126" height="24" rx="6" fill="#FFFFFF" stroke="#E4E0D8"/>
+            <text x="34" y="35" fill="#141413" font-family="JetBrains Mono, monospace" font-size="9">FIG.${figNum} // GEO-TELEMETRY</text>
+          </svg>`;
+      }
+      if (type === "biometric") {
+        return `
+          <svg viewBox="0 0 420 260" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="260" fill="#FBF9F5"/>
+            <circle cx="145" cy="135" r="56" stroke="#141413" stroke-width="1.4"/>
+            <circle cx="145" cy="135" r="40" stroke="#E4E0D8" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M126 124 H136 M154 124 H164 M134 152 Q145 160 156 152" stroke="#E04F16" stroke-width="1.8" stroke-linecap="round"/>
+            <g stroke="#141413" stroke-width="1.5" stroke-linecap="round">
+              <line x1="235" y1="135" x2="235" y2="115"/><line x1="247" y1="135" x2="247" y2="95"/>
+              <line x1="259" y1="135" x2="259" y2="108"/><line x1="271" y1="135" x2="271" y2="82" stroke="#E04F16"/>
+              <line x1="283" y1="135" x2="283" y2="104"/><line x1="295" y1="135" x2="295" y2="90"/>
+              <line x1="307" y1="135" x2="307" y2="118"/><line x1="319" y1="135" x2="319" y2="100"/>
+              <line x1="331" y1="135" x2="331" y2="122"/>
+            </g>
+            <line x1="225" y1="135" x2="345" y2="135" stroke="#E4E0D8" stroke-width="1.2"/>
+            <rect x="24" y="20" width="144" height="24" rx="6" fill="#FFFFFF" stroke="#E4E0D8"/>
+            <text x="34" y="35" fill="#141413" font-family="JetBrains Mono, monospace" font-size="9">FIG.${figNum} // DUAL-BIOMETRIC</text>
+          </svg>`;
+      }
+      if (type === "hardware") {
+        return `
+          <svg viewBox="0 0 420 260" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="260" fill="#FBF9F5"/>
+            <rect x="64" y="88" width="292" height="96" rx="14" fill="#FFFFFF" stroke="#141413" stroke-width="1.5"/>
+            <g fill="#EFECE6" stroke="#D5D0C5" stroke-width="1">
+              <rect x="82" y="106" width="24" height="22" rx="4"/><rect x="114" y="106" width="24" height="22" rx="4"/>
+              <rect x="146" y="106" width="24" height="22" rx="4" fill="#FDECE5" stroke="#E04F16"/>
+              <rect x="178" y="106" width="24" height="22" rx="4"/><rect x="210" y="106" width="24" height="22" rx="4"/>
+              <rect x="242" y="106" width="24" height="22" rx="4"/><rect x="274" y="106" width="24" height="22" rx="4"/>
+              <rect x="306" y="106" width="32" height="22" rx="4"/>
+              <rect x="82" y="138" width="42" height="22" rx="4"/><rect x="132" y="138" width="120" height="22" rx="4" fill="#141413"/>
+              <rect x="260" y="138" width="36" height="22" rx="4"/><rect x="304" y="138" width="34" height="22" rx="4"/>
+            </g>
+            <text x="155" y="152" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8">0x08 HID_SET_REPORT</text>
+            <rect x="24" y="20" width="136" height="24" rx="6" fill="#FFFFFF" stroke="#E4E0D8"/>
+            <text x="34" y="35" fill="#141413" font-family="JetBrains Mono, monospace" font-size="9">FIG.${figNum} // USB HID MATRIX</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 420 260" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="260" fill="#FBF9F5"/>
+          <circle cx="210" cy="84" r="14" stroke="#141413" stroke-width="1.6"/>
+          <line x1="210" y1="98" x2="210" y2="154" stroke="#141413" stroke-width="1.6"/>
+          <polyline points="168,124 190,112 230,112 254,96" stroke="#E04F16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="184,204 198,176 210,154 226,178 242,202" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="254" cy="96" r="4" fill="#E04F16"/><circle cx="168" cy="124" r="4" fill="#E04F16"/>
+          <circle cx="210" cy="154" r="4" fill="#141413"/>
+          <rect x="24" y="20" width="138" height="24" rx="6" fill="#FFFFFF" stroke="#E4E0D8"/>
+          <text x="34" y="35" fill="#141413" font-family="JetBrains Mono, monospace" font-size="9">FIG.${figNum} // POSE KINEMATICS</text>
+        </svg>`;
+    }
+
+    // Render Full Portfolio UI
+    function renderPortfolio() {
+      const { brand, projects, links } = studioState;
+
+      // Brand & Identity
+      document.title = `${brand.name} — Software & Security Studio by ${brand.founder}`;
+      document.getElementById("nav-brand-name").textContent = brand.name;
+      document.getElementById("nav-brand-sub").textContent = `by ${brand.founder}`;
+      document.getElementById("hero-brand-display").textContent = brand.name;
+      document.getElementById("hero-availability").textContent = brand.availability;
+      document.getElementById("hero-thesis").textContent = brand.thesis;
+      document.getElementById("about-manifesto").textContent = brand.manifesto;
+      document.getElementById("about-location").textContent = brand.location;
+
+      // Contact Info
+      const emailLink = document.getElementById("contact-email-link");
+      emailLink.textContent = brand.email;
+      emailLink.href = `mailto:${brand.email}`;
+
+      // Skills Cloud
+      document.getElementById("skills-cloud").innerHTML = brand.skills
+        .map(
+          (skill) =>
+            `<span class="px-4 py-2 rounded-full bg-ivory border border-hairline font-mono text-xs text-ink">${skill}</span>`
+        )
+        .join("");
+
+      // Filtered Case Studies
+      const filtered =
+        activeCategory === "All"
+          ? projects
+          : projects.filter((p) => p.category === activeCategory);
+
+      const caseList = document.getElementById("case-studies-list");
+      caseList.innerHTML = filtered
+        .map((proj, idx) => {
+          const reverse = idx % 2 === 1;
+          return `
+            <article class="case-row py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <!-- Architectural Schematic Card -->
+              <div class="lg:col-span-6 ${reverse ? "lg:order-2" : ""}">
+                <div class="rounded-3xl border border-hairline bg-ivory overflow-hidden shadow-card aspect-[16/10] group">
+                  <div class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    ${getArchitecturalDiagram(proj.diagram || "civic", idx)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editorial Narrative -->
+              <div class="lg:col-span-6 ${reverse ? "lg:order-1" : ""} space-y-5">
+                <div class="flex items-center gap-3 font-mono text-xs text-muted">
+                  <span class="text-vermilion font-semibold">CASE ${String(idx + 1).padStart(2, "0")}</span>
+                  <span>&bull;</span>
+                  <span>${proj.category}</span>
+                  <span>&bull;</span>
+                  <span>${proj.year || "2026"}</span>
+                </div>
+
+                <h3 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-[-0.015em]">${proj.title}</h3>
+
+                <p class="text-sm sm:text-base text-muted leading-[1.8]">
+                  ${proj.description}
+                </p>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                  ${proj.tags
+                    .map(
+                      (t) =>
+                        `<span class="px-3.5 py-1.5 rounded-full bg-stone text-ink font-mono text-[11px]">${t}</span>`
+                    )
+                    .join("")}
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center gap-6 font-mono text-xs">
+                  ${
+                    proj.githubUrl
+                      ? `<a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" class="editorial-link inline-flex items-center gap-1.5 text-ink font-medium">
+                          <span>Source Repository</span>
+                          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>`
+                      : ""
+                  }
+                  ${
+                    proj.liveUrl
+                      ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="editorial-link inline-flex items-center gap-1.5 text-vermilion font-medium">
+                          <span>Live Deployment</span>
+                          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Social Links Directory
+      document.getElementById("links-count-label").textContent = `${String(links.length).padStart(2, "0")} Active`;
+      document.getElementById("social-links-directory").innerHTML = links
+        .map(
+          (lnk) => `
+          <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="py-4 flex items-center justify-between gap-4 group">
+            <div>
+              <span class="font-semibold text-sm text-ink group-hover:text-vermilion transition-colors block">${lnk.label}</span>
+              <span class="font-mono text-xs text-muted">${lnk.handle}</span>
+            </div>
+            <span class="w-9 h-9 rounded-full border border-hairline group-hover:border-ink group-hover:bg-ink group-hover:text-paper flex items-center justify-center transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        `
+        )
+        .join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Live IST Clock
+    function startStudioClock() {
+      const clockEl = document.getElementById("ist-clock");
+      if (!clockEl) return;
+      const update = () => {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        clockEl.textContent = `${formatter.format(now)} IST`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Interactive Cursor-Tracking Human Figure Controller (GPU-Accelerated)
+    function initHumanFigureTracker() {
+      const stage = document.getElementById("human-figure-stage");
+      const headGroup = document.getElementById("figure-head-group");
+      const faceGroup = document.getElementById("figure-face");
+      const shouldersGroup = document.getElementById("figure-shoulders");
+      const pupilLeft = document.getElementById("pupil-left");
+      const pupilRight = document.getElementById("pupil-right");
+      const eyeLeftWrap = document.getElementById("eye-left-wrap");
+      const eyeRightWrap = document.getElementById("eye-right-wrap");
+      const mouth = document.getElementById("figure-mouth");
+      const browLeft = document.getElementById("brow-left");
+      const browRight = document.getElementById("brow-right");
+
+      if (!stage || !headGroup || !pupilLeft || !pupilRight) return;
+
+      let targetNormX = 0;
+      let targetNormY = 0;
+      let currentNormX = 0;
+      let currentNormY = 0;
+      let isWinking = false;
+      let rafId = null;
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(animateFigure);
+      }
+
+      function updateTargetFromPointer(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const centerX = rect.left + rect.width * 0.5;
+        const centerY = rect.top + rect.height * 0.32;
+        const dx = (clientX - centerX) / (window.innerWidth * 0.45);
+        const dy = (clientY - centerY) / (window.innerHeight * 0.45);
+        targetNormX = Math.max(-1, Math.min(1, dx));
+        targetNormY = Math.max(-1, Math.min(1, dy));
+        startLoop();
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        updateTargetFromPointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          updateTargetFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // Friendly wink + smile reaction on click/tap
+      stage.addEventListener("click", () => {
+        if (isWinking) return;
+        isWinking = true;
+        eyeRightWrap.setAttribute("transform", "translate(197, 99) scale(1, 0.12)");
+        mouth.setAttribute("d", "M 169 121 Q 180 131 191 121");
+        browLeft.setAttribute("d", "M 156 82 Q 163 78 170 82");
+        setTimeout(() => {
+          eyeRightWrap.setAttribute("transform", "translate(197, 99) scale(1, 1)");
+          mouth.setAttribute("d", "M 171 122 Q 180 127 189 122");
+          browLeft.setAttribute("d", "M 156 85 Q 163 81 170 85");
+          isWinking = false;
+        }, 320);
+      });
+
+      // Natural periodic blink
+      function scheduleBlink() {
+        const delay = 2800 + Math.random() * 3400;
+        setTimeout(() => {
+          if (!isWinking && !document.hidden) {
+            eyeLeftWrap.setAttribute("transform", "translate(163, 99) scale(1, 0.1)");
+            eyeRightWrap.setAttribute("transform", "translate(197, 99) scale(1, 0.1)");
+            setTimeout(() => {
+              if (!isWinking) {
+                eyeLeftWrap.setAttribute("transform", "translate(163, 99) scale(1, 1)");
+                eyeRightWrap.setAttribute("transform", "translate(197, 99) scale(1, 1)");
+              }
+            }, 130);
+          }
+          scheduleBlink();
+        }, delay);
+      }
+      scheduleBlink();
+
+      // GPU-accelerated transform loop (auto-pauses when settled)
+      function animateFigure() {
+        const diffX = targetNormX - currentNormX;
+        const diffY = targetNormY - currentNormY;
+        currentNormX += diffX * 0.12;
+        currentNormY += diffY * 0.12;
+
+        const headX = (currentNormX * 9).toFixed(2);
+        const headY = (currentNormY * 7).toFixed(2);
+        const headRot = (currentNormX * 6).toFixed(2);
+        headGroup.style.transform = `translate3d(${headX}px, ${headY}px, 0) rotate(${headRot}deg)`;
+
+        const faceX = (currentNormX * 7).toFixed(2);
+        const faceY = (currentNormY * 5.5).toFixed(2);
+        faceGroup.style.transform = `translate3d(${faceX}px, ${faceY}px, 0)`;
+
+        const pupilX = (currentNormX * 3.4).toFixed(2);
+        const pupilY = (currentNormY * 3.8).toFixed(2);
+        const pupilTransform = `translate3d(${pupilX}px, ${pupilY}px, 0)`;
+        pupilLeft.style.transform = pupilTransform;
+        pupilRight.style.transform = pupilTransform;
+
+        const shoulderX = (currentNormX * 3).toFixed(2);
+        shouldersGroup.style.transform = `translate3d(${shoulderX}px, 0, 0)`;
+
+        if (Math.abs(diffX) > 0.001 || Math.abs(diffY) > 0.001) {
+          rafId = requestAnimationFrame(animateFigure);
+        } else {
+          rafId = null;
+        }
+      }
+    }
+
+    // Lightweight Native Scroll + GSAP ScrollTrigger Choreography
+    function initMotion() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Top Progress Bar
+      gsap.to("#reading-bar", {
+        width: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.15
+        }
+      });
+
+      // Hero Entrance Choreography
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".hero-meta", { y: -10, opacity: 0, duration: 0.45 })
+        .from(".hero-line", { yPercent: 110, duration: 0.75, stagger: 0.1 }, "-=0.2")
+        .from(".hero-sub", { y: 16, opacity: 0, duration: 0.55, stagger: 0.08 }, "-=0.4")
+        .from(".hero-figure", { y: 22, opacity: 0, duration: 0.7 }, "-=0.5");
+
+      // Scroll-Scrubbed Horizontal Ribbon
+      gsap.to("#scrub-marquee", {
+        xPercent: -22,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#scrub-marquee",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.4
+        }
+      });
+
+      // Pinned Left Column in Technical Practice (Desktop)
+      ScrollTrigger.matchMedia({
+        "(min-width: 1024px)": function () {
+          ScrollTrigger.create({
+            trigger: "#practice",
+            start: "top 110px",
+            end: "bottom bottom-=100px",
+            pin: "#practice-pin",
+            pinSpacing: false
+          });
+        }
+      });
+
+      // Practice Cards Stagger Reveal
+      gsap.utils.toArray(".practice-card").forEach((card) => {
+        gsap.from(card, {
+          y: 28,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 86%",
+            once: true
+          }
+        });
+      });
+
+      // About Section Reveal
+      gsap.from(".reveal-block", {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 82%",
+          once: true
+        }
+      });
+    }
+
+    // Event Wiring
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+      renderPortfolio();
+      await syncExternalJSONIfPresent();
+      startStudioClock();
+      initHumanFigureTracker();
+      initMotion();
+
+      // Category Filter Buttons
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          document.querySelectorAll(".cat-btn").forEach((b) => {
+            const active = b.dataset.cat === activeCategory;
+            b.classList.toggle("bg-ink", active);
+            b.classList.toggle("text-paper", active);
+            b.classList.toggle("bg-ivory", !active);
+            b.classList.toggle("text-muted", !active);
+            b.classList.toggle("border", !active);
+            b.classList.toggle("border-hairline", !active);
+          });
+          renderPortfolio();
+        });
+      });
+
+      // Inquiry Topic Pills
+      document.querySelectorAll(".topic-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          selectedTopic = pill.dataset.topic;
+          document.querySelectorAll(".topic-pill").forEach((p) => {
+            const isSel = p === pill;
+            p.classList.toggle("bg-ink", isSel);
+            p.classList.toggle("text-paper", isSel);
+            p.classList.toggle("bg-paper", !isSel);
+            p.classList.toggle("text-muted", !isSel);
+            p.classList.toggle("border", !isSel);
+            p.classList.toggle("border-hairline", !isSel);
+          });
+        });
+      });
+
+      // Contact Form Submit (Web3Forms FormData Integration + Mailto Fallback)
+      document.getElementById("contact-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("contact-submit-btn");
+        const name = document.getElementById("inquiry-name").value.trim();
+        const email = document.getElementById("inquiry-email").value.trim();
+        const message = document.getElementById("inquiry-message").value.trim();
+
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.trim() !== "") {
+          submitBtn.disabled = true;
+          submitBtn.querySelector("span").textContent = "Sending...";
+          try {
+            const formData = new FormData();
+            formData.append("access_key", WEB3FORMS_ACCESS_KEY.trim());
+            formData.append("subject", `[BEYOND ADIANT] ${selectedTopic} from ${name}`);
+            formData.append("from_name", "BEYOND ADIANT Portfolio");
+            formData.append("topic", selectedTopic);
+            formData.append("name", name);
+            formData.append("email", email);
+            formData.append("message", message);
+
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              body: formData
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              showToast(`Message sent, ${name}! Check deepadyant@gmail.com.`);
+              e.target.reset();
+            } else {
+              console.error("Web3Forms Error:", data);
+              showToast(`Web3Forms: ${data.message || "Check Access Key / Verify Email"}`);
+            }
+          } catch (err) {
+            console.error("Network/Shields Error:", err);
+            showToast("Blocked by browser shields or offline. Check Brave Shields.");
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.querySelector("span").textContent = "Send Message";
+          }
+        } else {
+          // Instant confirmation + opens default email draft if Web3Forms key is not yet configured
+          showToast(`Opening email draft to ${studioState.brand.email}...`);
+          const subject = encodeURIComponent(`[BEYOND ADIANT] ${selectedTopic} — ${name}`);
+          const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${selectedTopic}\n\n${message}`);
+          window.location.href = `mailto:${studioState.brand.email}?subject=${subject}&body=${body}`;
+          e.target.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
